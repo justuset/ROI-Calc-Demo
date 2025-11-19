@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI Calculator</title>
+    <link rel="stylesheet" href="roi-calculator.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="roi-calculator-root">
+        <div class="roi-calculator-container">
+            <div class="roi-calculator-wrapper">
+                <!-- Left Panel - Inputs -->
+                <div class="roi-panel roi-panel-left">
+                    <!-- Header -->
+                    <div class="roi-header">
+                        <div class="roi-header-content">
+                            <div class="roi-title">
+                                <p>Struggling with content chaos? Let's quantify it.</p>
+                            </div>
+                            <p class="roi-subtitle">
+                                Select the pain points your team faces—then see what they're costing you.
+                            </p>
+                        </div>
+
+                        <!-- Team Information -->
+                        <div class="roi-team-section">
+                            <div class="roi-team-inputs">
+                                <div class="roi-input-group">
+                                    <p class="roi-input-label">Team Size</p>
+                                    <input type="number" id="team-size" class="roi-input" placeholder="e.g., 25" value="0">
+                                </div>
+
+                                <div class="roi-input-group">
+                                    <div class="roi-input-label-wrapper roi-label-and-currency-row">
+                                        <p class="roi-input-label">Average Hourly Salary</p>
+                                        <select id="currency-selector" class="roi-currency-selector">
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                        </select>
+                                    </div>
+                                    <div class="roi-input-wrapper">
+                                        <input type="number" id="hourly-rate" class="roi-input" placeholder="e.g., 45" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pain Points Section -->
+                        <div class="roi-pain-points-section">
+                            <div class="roi-section-label">
+                                <p class="roi-label-text">
+                                    How much time does each team member spend on this per day?
+                                </p>
+                                <button class="roi-info-button" data-tooltip="pain-points">
+                                    <svg class="roi-info-icon" fill="none" viewBox="0 0 15 15">
+                                        <path d="M7.5 0C3.36 0 0 3.36 0 7.5C0 11.64 3.36 15 7.5 15C11.64 15 15 11.64 15 7.5C15 3.36 11.64 0 7.5 0ZM8.25 11.25H6.75V6.75H8.25V11.25ZM8.25 5.25H6.75V3.75H8.25V5.25Z" fill="#2699FB" />
+                                    </svg>
+                                </button>
+                                <div class="roi-tooltip" id="tooltip-pain-points">
+                                    <p>Time spent per employee (hours per day)</p>
+                                </div>
+                            </div>
+
+                            <div class="roi-pain-points-list">
+                                <!-- Pain Point 1 -->
+                                <div class="roi-pain-point-card" data-id="1">
+                                    <div class="roi-pain-point-header">
+                                        <p class="roi-pain-point-title">We spend too much time looking for content.</p>
+                                    </div>
+                                    <div class="roi-slider-container">
+                                        <div class="roi-slider-tooltip" style="display: none;">
+                                            <span class="roi-slider-value">00</span>
+                                            <div class="roi-tooltip-arrow"></div>
+                                        </div>
+                                        <input type="range" class="roi-slider" min="0" max="8" step="0.5" value="0" data-id="1">
+                                    </div>
+                                    <div class="roi-pain-point-savings" data-id="1">
+                                        <span class="roi-pain-point-savings-label">Annual Savings:</span>
+                                        <span class="roi-pain-point-savings-amount">$0</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pain Point 2 -->
+                                <div class="roi-pain-point-card" data-id="2">
+                                    <div class="roi-pain-point-header">
+                                        <p class="roi-pain-point-title">I don't know if we have the latest version of an asset.</p>
+                                    </div>
+                                    <div class="roi-slider-container">
+                                        <div class="roi-slider-tooltip" style="display: none;">
+                                            <span class="roi-slider-value">00</span>
+                                            <div class="roi-tooltip-arrow"></div>
+                                        </div>
+                                        <input type="range" class="roi-slider" min="0" max="8" step="0.5" value="0" data-id="2">
+                                    </div>
+                                    <div class="roi-pain-point-savings" data-id="2">
+                                        <span class="roi-pain-point-savings-label">Annual Savings:</span>
+                                        <span class="roi-pain-point-savings-amount">$0</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pain Point 3 -->
+                                <div class="roi-pain-point-card" data-id="3">
+                                    <div class="roi-pain-point-header">
+                                        <p class="roi-pain-point-title">We're constantly reformatting files.</p>
+                                    </div>
+                                    <div class="roi-slider-container">
+                                        <div class="roi-slider-tooltip" style="display: none;">
+                                            <span class="roi-slider-value">00</span>
+                                            <div class="roi-tooltip-arrow"></div>
+                                        </div>
+                                        <input type="range" class="roi-slider" min="0" max="8" step="0.5" value="0" data-id="3">
+                                    </div>
+                                    <div class="roi-pain-point-savings" data-id="3">
+                                        <span class="roi-pain-point-savings-label">Annual Savings:</span>
+                                        <span class="roi-pain-point-savings-amount">$0</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pain Point 4 -->
+                                <div class="roi-pain-point-card" data-id="4">
+                                    <div class="roi-pain-point-header">
+                                        <p class="roi-pain-point-title">Campaigns take forever to launch.</p>
+                                    </div>
+                                    <div class="roi-slider-container">
+                                        <div class="roi-slider-tooltip" style="display: none;">
+                                            <span class="roi-slider-value">00</span>
+                                            <div class="roi-tooltip-arrow"></div>
+                                        </div>
+                                        <input type="range" class="roi-slider" min="0" max="8" step="0.5" value="0" data-id="4">
+                                    </div>
+                                    <div class="roi-pain-point-savings" data-id="4">
+                                        <span class="roi-pain-point-savings-label">Annual Savings:</span>
+                                        <span class="roi-pain-point-savings-amount">$0</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pain Point 5 -->
+                                <div class="roi-pain-point-card" data-id="5">
+                                    <div class="roi-pain-point-header">
+                                        <p class="roi-pain-point-title">We recreate content we already have.</p>
+                                    </div>
+                                    <div class="roi-slider-container">
+                                        <div class="roi-slider-tooltip" style="display: none;">
+                                            <span class="roi-slider-value">00</span>
+                                            <div class="roi-tooltip-arrow"></div>
+                                        </div>
+                                        <input type="range" class="roi-slider" min="0" max="8" step="0.5" value="0" data-id="5">
+                                    </div>
+                                    <div class="roi-pain-point-savings" data-id="5">
+                                        <span class="roi-pain-point-savings-label">Annual Savings:</span>
+                                        <span class="roi-pain-point-savings-amount">$0</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pain Point 6 -->
+                                <div class="roi-pain-point-card" data-id="6">
+                                    <div class="roi-pain-point-header">
+                                        <p class="roi-pain-point-title">Struggle to stay on-brand across teams and channels.</p>
+                                    </div>
+                                    <div class="roi-slider-container">
+                                        <div class="roi-slider-tooltip" style="display: none;">
+                                            <span class="roi-slider-value">00</span>
+                                            <div class="roi-tooltip-arrow"></div>
+                                        </div>
+                                        <input type="range" class="roi-slider" min="0" max="8" step="0.5" value="0" data-id="6">
+                                    </div>
+                                    <div class="roi-pain-point-savings" data-id="6">
+                                        <span class="roi-pain-point-savings-label">Annual Savings:</span>
+                                        <span class="roi-pain-point-savings-amount">$0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Results -->
+                <div class="roi-panel roi-panel-right">
+                    <!-- Summary Card -->
+                    <div class="roi-summary-card">
+                        <div class="roi-summary-icon-wrapper">
+                            <svg class="roi-summary-icon" fill="none" viewBox="0 0 39 39">
+                                <g clip-path="url(#clip0_1_3122)">
+                                    <path d="M30.4 8V30.4H8V8H30.4ZM30.4 4.8H8C6.24 4.8 4.8 6.24 4.8 8V30.4C4.8 32.16 6.24 33.6 8 33.6H30.4C32.16 33.6 33.6 32.16 33.6 30.4V8C33.6 6.24 32.16 4.8 30.4 4.8ZM22.624 18.976L17.824 25.168L14.4 21.024L9.6 27.2H28.8L22.624 18.976Z" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="roi-summary-content">
+                            <div class="roi-summary-title">
+                                <p>Your ROI Results</p>
+                            </div>
+                            <div class="roi-summary-values">
+                                <div class="roi-summary-amount">
+                                    <p id="total-savings">$0</p>
+                                </div>
+                                <div class="roi-summary-label-wrapper">
+                                    <div class="roi-summary-label">
+                                        <p>Total Annual Savings</p>
+                                    </div>
+                                    <button class="roi-info-button roi-info-button-white" data-tooltip="savings">
+                                        <svg class="roi-info-icon" fill="none" viewBox="0 0 15 15">
+                                            <path d="M7.5 0C3.36 0 0 3.36 0 7.5C0 11.64 3.36 15 7.5 15C11.64 15 15 11.64 15 7.5C15 3.36 11.64 0 7.5 0ZM8.25 11.25H6.75V6.75H8.25V11.25ZM8.25 5.25H6.75V3.75H8.25V5.25Z" />
+                                        </svg>
+                                    </button>
+                                    <div class="roi-tooltip" id="tooltip-savings">
+                                        <p>This is how much your team could save each year by addressing the pain points you selected.</p>
+                                        <p style="margin-top: 8px;">We calculate it using: Hours saved × Team size × Hourly rate</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Monthly Savings Card -->
+                    <div class="roi-metric-card roi-monthly-savings-card">
+                        <div class="roi-metric-header">
+                            <svg class="roi-breakdown-icon" fill="none" viewBox="0 0 26 26">
+                                <g clip-path="url(#clip0_1_3105)">
+                                    <path d="M20.2667 5.33333V20.2667H5.33333V5.33333H20.2667ZM20.2667 3.2H5.33333C4.16 3.2 3.2 4.16 3.2 5.33333V20.2667C3.2 21.44 4.16 22.4 5.33333 22.4H20.2667C21.44 22.4 22.4 21.44 22.4 20.2667V5.33333C22.4 4.16 21.44 3.2 20.2667 3.2ZM15.0827 12.6507L11.8827 16.7787L9.6 14.016L6.4 18.1333H19.2L15.0827 12.6507Z" fill="#127DD8" />
+                                </g>
+                            </svg>
+                            <p class="roi-metric-title">Total Monthly Savings</p>
+                            <button class="roi-info-button" data-tooltip="monthly">
+                                <svg class="roi-info-icon" fill="none" viewBox="0 0 15 15">
+                                    <path d="M7.5 0C3.36 0 0 3.36 0 7.5C0 11.64 3.36 15 7.5 15C11.64 15 15 11.64 15 7.5C15 3.36 11.64 0 7.5 0ZM8.25 11.25H6.75V6.75H8.25V11.25ZM8.25 5.25H6.75V3.75H8.25V5.25Z" fill="#2699FB" />
+                                </svg>
+                            </button>
+                            <div class="roi-tooltip" id="tooltip-monthly">
+                                <p>Monthly savings calculated by dividing total annual savings by 12 months.</p>
+                            </div>
+                        </div>
+                        <div class="roi-metric-value">
+                            <span id="monthly-savings" class="roi-metric-number">$0</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="roi-cta-section">
+                        <div class="roi-cta-content">
+                            <div class="roi-cta-title">
+                                <p>Ready to Transform Your Workflow</p>
+                            </div>
+                            <div class="roi-cta-subtitle">
+                                <p>Save <span id="cta-savings">$0</span> annually with Canto</p>
+                            </div>
+                        </div>
+                        <button class="roi-cta-button">
+                            <p>Talk to Sales</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="roi-calculator.js"></script>
+</body>
+</html>

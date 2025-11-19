@@ -1,0 +1,966 @@
+/* ROI Calculator - Standalone CSS */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#roi-calculator-root {
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #f0f7ff 0%, #ffffff 100%);
+    font-family: 'Nunito Sans', sans-serif;
+    color: #161616;
+}
+
+/* Container */
+.roi-calculator-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px;
+    width: 100%;
+}
+
+.roi-calculator-wrapper {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1400px;
+}
+
+@media (min-width: 768px) {
+    .roi-calculator-container {
+        padding: 48px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .roi-calculator-wrapper {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (min-width: 1280px) {
+    .roi-calculator-container {
+        padding: 48px 64px;
+    }
+}
+
+/* Panel Styles */
+.roi-panel {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0px 8px 40px 0px rgba(176, 176, 176, 0.25);
+    width: 100%;
+}
+
+.roi-panel-left {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.roi-panel-right {
+    padding: 24px 24px 21px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .roi-panel-left {
+        width: auto;
+        min-width: 640px;
+    }
+
+    .roi-panel-right {
+        width: 402px;
+    }
+}
+
+/* Header */
+.roi-header {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.roi-header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.roi-title {
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 48px;
+}
+
+.roi-subtitle {
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 20px;
+}
+
+/* Pain Points Section */
+.roi-pain-points-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.roi-section-label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    position: relative;
+}
+
+.roi-label-text {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 19px;
+}
+
+.roi-info-button {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+}
+
+.roi-info-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.roi-info-button-white svg path {
+    fill: #999999;
+}
+
+.roi-summary-card.active .roi-info-button-white svg path,
+.roi-summary-card[data-progress="2"] .roi-info-button-white svg path,
+.roi-summary-card[data-progress="3"] .roi-info-button-white svg path,
+.roi-summary-card[data-progress="4"] .roi-info-button-white svg path,
+.roi-summary-card[data-progress="5"] .roi-info-button-white svg path,
+.roi-summary-card[data-progress="6"] .roi-info-button-white svg path,
+.roi-summary-card[data-progress="7"] .roi-info-button-white svg path,
+.roi-summary-card[data-progress="8"] .roi-info-button-white svg path {
+    fill: #ffffff;
+}
+
+/* Tooltips */
+.roi-tooltip {
+    display: none;
+    position: absolute;
+    background: #127dd8;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    min-width: 200px;
+    max-width: 280px;
+    z-index: 1000;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(0%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.roi-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(0%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #127dd8;
+}
+
+.roi-info-button:hover + .roi-tooltip,
+.roi-info-button:focus + .roi-tooltip {
+    display: block;
+}
+
+/* Pain Points List */
+.roi-pain-points-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .roi-pain-points-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+.roi-pain-point-card {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 2px solid #d2d2d7;
+    transition: border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 140px;
+}
+
+@media (min-width: 768px) {
+    .roi-pain-point-card {
+        padding: 16px 18px;
+    }
+}
+
+.roi-pain-point-card.active {
+    border-color: #08A97E;
+}
+
+.roi-pain-point-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.roi-pain-point-title {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 22px;
+    flex: 1;
+}
+
+@media (min-width: 768px) {
+    .roi-pain-point-title {
+        font-size: 15px;
+        line-height: 20px;
+    }
+}
+
+/* Slider */
+.roi-slider-container {
+    position: relative;
+    padding-top: 40px;
+    padding-bottom: 8px;
+    margin-top: -16px;
+}
+
+.roi-slider-tooltip {
+    position: absolute;
+    top: 0;
+    background: #08A97E;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: left 0.15s ease;
+}
+
+.roi-tooltip-arrow {
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #08A97E;
+}
+
+.roi-slider {
+    width: 100%;
+    height: 8px;
+    background: rgba(250, 145, 0, 0.2);
+    border-radius: 4px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.roi-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: #08A97E;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin-top: -8px;
+}
+
+.roi-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: #08A97E;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.roi-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+}
+
+.roi-slider::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+}
+
+/* Pain Point Savings Display */
+.roi-pain-point-savings {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+.roi-pain-point-savings-label {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #6e6e73;
+}
+
+.roi-pain-point-savings-amount {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 22px;
+    color: #08A97E;
+}
+
+@media (min-width: 768px) {
+    .roi-pain-point-savings-label {
+        font-size: 13px;
+        line-height: 18px;
+    }
+
+    .roi-pain-point-savings-amount {
+        font-size: 15px;
+        line-height: 20px;
+    }
+}
+
+/* Team Section */
+.roi-team-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.roi-team-inputs {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.roi-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    flex: 1;
+}
+
+.roi-input-label {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 19px;
+}
+
+.roi-input {
+    background: white;
+    height: 47px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid #d2d2d7;
+    font-size: 16px;
+    font-family: 'Nunito Sans', sans-serif;
+    width: 100%;
+}
+
+.roi-input:focus {
+    outline: none;
+    border-color: #08A97E;
+}
+
+.roi-input.active {
+    border-color: #08A97E;
+    border-width: 2px;
+}
+
+.roi-input-wrapper {
+    position: relative;
+}
+
+.roi-input-currency {
+    padding-right: 60px;
+}
+
+.roi-currency-label {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #161616;
+}
+
+/* Calculate Button */
+.roi-calculate-button {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+}
+
+.roi-calculate-button:disabled {
+    cursor: not-allowed;
+}
+
+.roi-button-gradient {
+    position: relative;
+    border-radius: 1821.6px;
+    height: 60px;
+    background: linear-gradient(to top, #b8e6d9 0%, #9dd9c7 50%, #b8e6d9 100%);
+    transition: background 0.3s ease;
+}
+
+.roi-calculate-button:not(:disabled) .roi-button-gradient {
+    background: linear-gradient(to top, #08a97e 0%, #066447 50%, #08a97e 100%);
+}
+
+.roi-button-border {
+    position: absolute;
+    inset: 0;
+    border: 3px solid #f0f9f6;
+    border-radius: 1821.6px;
+    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+}
+
+.roi-calculate-button:not(:disabled) .roi-button-border {
+    border-color: #e9f7f3;
+}
+
+.roi-button-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 100%;
+    position: relative;
+}
+
+.roi-button-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.roi-button-icon path {
+    fill: #08a97e;
+    transition: fill 0.3s ease;
+}
+
+.roi-calculate-button:not(:disabled) .roi-button-icon path {
+    fill: white;
+}
+
+.roi-arrow-icon {
+    transform: rotate(180deg);
+}
+
+.roi-button-text {
+    font-weight: 600;
+    font-size: 18.4px;
+    letter-spacing: 0.15px;
+    color: #08a97e;
+    transition: color 0.3s ease;
+}
+
+.roi-calculate-button:not(:disabled) .roi-button-text {
+    color: white;
+}
+
+/* Summary Card */
+.roi-summary-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    border: 2px solid #d2d2d7;
+    width: 100%;
+    max-width: 330px;
+    padding: 32px 0;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.6s ease;
+}
+
+
+.roi-summary-card.active {
+    background: #08A97E;
+    border-color: #08A97E;
+    animation: successPulse 0.6s ease-out;
+}
+
+@keyframes successPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0px 8px 40px 0px rgba(176, 176, 176, 0.25);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0px 12px 50px 0px rgba(8, 169, 126, 0.4);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0px 8px 40px 0px rgba(8, 169, 126, 0.3);
+    }
+}
+
+/* Wave Fill Animation */
+.roi-wave-fill {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.roi-wave-fill svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    transform: translateY(100%);
+    transition: transform 0.6s ease-out;
+}
+
+.roi-summary-card[data-progress="1"] .roi-wave-fill svg { transform: translateY(87.5%); }
+.roi-summary-card[data-progress="2"] .roi-wave-fill svg { transform: translateY(75%); }
+.roi-summary-card[data-progress="3"] .roi-wave-fill svg { transform: translateY(62.5%); }
+.roi-summary-card[data-progress="4"] .roi-wave-fill svg { transform: translateY(50%); }
+.roi-summary-card[data-progress="5"] .roi-wave-fill svg { transform: translateY(37.5%); }
+.roi-summary-card[data-progress="6"] .roi-wave-fill svg { transform: translateY(25%); }
+.roi-summary-card[data-progress="7"] .roi-wave-fill svg { transform: translateY(12.5%); }
+.roi-summary-card[data-progress="8"] .roi-wave-fill svg { transform: translateY(0%); }
+
+@keyframes waveMotion {
+    0% {
+        d: path("M0,60 Q82.5,20 165,60 T330,60 L330,400 L0,400 Z");
+    }
+    50% {
+        d: path("M0,40 Q82.5,80 165,40 T330,40 L330,400 L0,400 Z");
+    }
+    100% {
+        d: path("M0,60 Q82.5,20 165,60 T330,60 L330,400 L0,400 Z");
+    }
+}
+
+.roi-wave-fill path {
+    animation: waveMotion 2s ease-in-out infinite;
+}
+
+
+.roi-summary-icon-wrapper {
+    border: 2px solid #d2d2d7;
+    border-radius: 16px;
+    padding: 9px;
+    position: relative;
+    z-index: 10;
+    transition: border-color 0.3s ease;
+}
+
+.roi-summary-card.active .roi-summary-icon-wrapper,
+.roi-summary-card[data-progress="7"] .roi-summary-icon-wrapper,
+.roi-summary-card[data-progress="8"] .roi-summary-icon-wrapper {
+    border-color: white;
+}
+
+.roi-summary-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.roi-summary-icon path {
+    fill: #999999;
+    transition: fill 0.3s ease;
+}
+
+.roi-summary-card.active .roi-summary-icon path,
+.roi-summary-card[data-progress="7"] .roi-summary-icon path,
+.roi-summary-card[data-progress="8"] .roi-summary-icon path {
+    fill: white;
+}
+
+.roi-summary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.roi-summary-title {
+    font-weight: 600;
+    font-size: 28px;
+    text-align: center;
+    color: #999999;
+    transition: color 0.3s ease;
+}
+
+.roi-summary-card.active .roi-summary-title,
+.roi-summary-card[data-progress="5"] .roi-summary-title,
+.roi-summary-card[data-progress="6"] .roi-summary-title,
+.roi-summary-card[data-progress="7"] .roi-summary-title,
+.roi-summary-card[data-progress="8"] .roi-summary-title {
+    color: white;
+}
+
+.roi-summary-values {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    align-items: center;
+    width: 100%;
+}
+
+.roi-summary-amount {
+    font-weight: 800;
+    font-size: 32px;
+    text-align: center;
+    color: #999999;
+    transition: color 0.3s ease;
+}
+
+.roi-summary-card.active .roi-summary-amount,
+.roi-summary-card[data-progress="3"] .roi-summary-amount,
+.roi-summary-card[data-progress="4"] .roi-summary-amount,
+.roi-summary-card[data-progress="5"] .roi-summary-amount,
+.roi-summary-card[data-progress="6"] .roi-summary-amount,
+.roi-summary-card[data-progress="7"] .roi-summary-amount,
+.roi-summary-card[data-progress="8"] .roi-summary-amount {
+    color: white;
+}
+
+.roi-summary-label-wrapper {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.roi-summary-label {
+    font-weight: 400;
+    font-size: 16px;
+    text-align: center;
+    color: #999999;
+    transition: color 0.3s ease;
+}
+
+.roi-summary-card.active .roi-summary-label,
+.roi-summary-card[data-progress="2"] .roi-summary-label,
+.roi-summary-card[data-progress="3"] .roi-summary-label,
+.roi-summary-card[data-progress="4"] .roi-summary-label,
+.roi-summary-card[data-progress="5"] .roi-summary-label,
+.roi-summary-card[data-progress="6"] .roi-summary-label,
+.roi-summary-card[data-progress="7"] .roi-summary-label,
+.roi-summary-card[data-progress="8"] .roi-summary-label {
+    color: white;
+}
+
+/* Breakdown Section */
+.roi-breakdown-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 330px;
+}
+
+.roi-breakdown-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    position: relative;
+}
+
+.roi-breakdown-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.roi-breakdown-title {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.roi-breakdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.roi-breakdown-item {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.roi-breakdown-item-header {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.roi-breakdown-item-title {
+    font-weight: 400;
+    flex: 1;
+}
+
+.roi-breakdown-item-amount {
+    font-weight: 800;
+}
+.roi-label-and-currency-row {
+    display: flex;
+    align-items: center;
+    gap: 48px; /* Adjust spacing between label and select */
+}
+
+.roi-input-label {
+    margin: 0; /* Remove default paragraph margins */
+}
+
+.roi-currency-selector {
+    flex-shrink: 0; /* Prevent the select from shrinking too much */
+}
+
+.roi-breakdown-progress {
+    background: rgba(250, 145, 0, 0.2);
+    height: 12px;
+    border-radius: 9999px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.roi-breakdown-progress-bar {
+    background: #08A97E;
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.3s ease;
+    width: 0;
+}
+
+/* Metrics Section */
+.roi-metrics-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 330px;
+}
+
+.roi-metric-card {
+    background: #f1f9ff;
+    border: 2px solid #bce0fd;
+    border-radius: 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 330px;
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease, max-height 0.5s ease, padding 0.5s ease, margin-bottom 0.5s ease;
+}
+
+.roi-metric-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 200px;
+    padding: 20px 29px;
+    margin-bottom: 24px;
+}
+
+.roi-metric-card:nth-child(1).animate-in {
+    transition-delay: 0.1s;
+}
+
+.roi-metric-card:nth-child(2).animate-in {
+    transition-delay: 0.25s;
+}
+
+.roi-metric-card:last-child {
+    margin-bottom: 0;
+}
+
+.roi-metric-card:last-child.animate-in {
+    margin-bottom: 0;
+}
+
+/* Monthly Savings Card - Always Visible */
+.roi-monthly-savings-card {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    max-height: none !important;
+    min-height: 120px !important;
+    padding: 20px 29px !important;
+    margin-bottom: 5px !important;
+    flex: 1 !important;
+    justify-content: center !important;
+}
+
+.roi-metric-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    position: relative;
+}
+
+.roi-metric-title {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.roi-metric-value {
+    display: flex;
+    gap: 4px;
+    align-items: baseline;
+    font-size: 24px;
+}
+
+.roi-metric-number {
+    font-weight: 700;
+}
+
+.roi-metric-unit {
+    font-weight: 300;
+}
+
+/* CTA Section */
+.roi-cta-section {
+    border: 1px solid #f2f2f2;
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 330px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 22px;
+    height: 313px;
+    justify-content: center;
+}
+
+.roi-cta-content {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    align-items: center;
+    text-align: center;
+}
+
+.roi-cta-title {
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 35px;
+}
+
+.roi-cta-subtitle {
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.roi-cta-button {
+    background: white;
+    border: 2px solid #127dd8;
+    height: 50px;
+    border-radius: 9999px;
+    width: 225px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.roi-cta-button p {
+    font-weight: 600;
+    font-size: 18px;
+    color: #127dd8;
+    transition: color 0.3s ease;
+}
+
+.roi-cta-button:hover {
+    background: #127dd8;
+}
+
+.roi-cta-button:hover p {
+    color: white;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1023px) {
+    .roi-calculator-container {
+        padding: 24px;
+    }
+
+    .roi-panel-left {
+        padding: 24px;
+    }
+
+    .roi-team-inputs {
+        flex-direction: column;
+    }
+
+    .roi-input-group {
+        width: 100%;
+    }
+}
